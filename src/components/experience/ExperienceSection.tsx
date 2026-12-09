@@ -4,13 +4,20 @@ export default function ExperienceSection() {
   const experiences = [
     {
       role: "Software Developer",
+      period: "2026 — current",
+      company: "SAFRAN CABIN · São José dos Campos, Brazil",
+      description:
+        "Develop RPA and process automation solutions for the engineering team using Power Automate (Cloud and Desktop) and UiPath, integrating SharePoint, Excel, Outlook and Power BI. Build and maintain automated flows for document review, notifications and data synchronization, reducing manual work and improving process reliability.",
+    },
+    {
+      role: "Junior Software Developer",
       period: "2025 — 2026",
       company: "TMB · São José dos Campos, Brazil",
       description:
         "Worked on the development and maintenance of scalable web applications, contributing to backend APIs, database modeling and performance optimization. Implemented automated tests using Playwright and validated integrations with external services. Actively collaborated with cross-functional teams to improve system reliability, monitoring and deployment workflows.",
     },
     {
-      role: "Quality Assurance Engineer",
+      role: "QA Tester",
       period: "2024 — 2025",
       company: "TMB · São José dos Campos, Brazil",
       description:
