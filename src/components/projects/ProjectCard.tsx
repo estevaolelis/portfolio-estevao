@@ -1,7 +1,7 @@
-import type { GithubRepo } from "@/services/serviceGithub"
+import type { Project } from "@/services/featuredProjects";
 
-export default function ProjectCard({ project }: { project: GithubRepo }) {
-  const year = new Date(project.created_at).getFullYear()
+export default function ProjectCard({ project }: { project: Project }) {
+  const year = new Date(project.created_at).getUTCFullYear();
 
   return (
     <a
@@ -23,7 +23,7 @@ export default function ProjectCard({ project }: { project: GithubRepo }) {
       </div>
 
       <p className="mt-3 leading-relaxed text-muted-foreground">
-        {project.description ?? "Sem descrição"}
+        {project.description}
       </p>
 
       <div className="mt-auto flex justify-between gap-4 pt-6 text-sm">
@@ -31,5 +31,5 @@ export default function ProjectCard({ project }: { project: GithubRepo }) {
         <span className="text-muted-foreground">{year}</span>
       </div>
     </a>
-  )
+  );
 }

@@ -1,18 +1,18 @@
-import SkillItem from "./SkillsItem"
-import type { IconType } from "react-icons"
+import SkillItem from "./SkillsItem";
+import type { IconType } from "react-icons";
 
 export type Skill = {
-  name: string
-  logo: IconType
-  description: string
-}
+  name: string;
+  logo: IconType;
+  description: string;
+};
 
 export default function SkillsGroup({
   title,
   items,
 }: {
-  title: string
-  items: Skill[]
+  title: string;
+  items: Skill[];
 }) {
   return (
     <section className="grid gap-x-10 gap-y-6 border-t py-8 md:grid-cols-[11rem_1fr]">
@@ -29,5 +29,5 @@ export default function SkillsGroup({
         ))}
       </ul>
     </section>
-  )
+  );
 }

@@ -1,8 +1,8 @@
 interface ExperienceItemProps {
-  role: string
-  period: string
-  company: string
-  highlights?: string[]
+  role: string;
+  period: string;
+  company: string;
+  highlights?: string[];
 }
 
 export default function ExperienceItem({
@@ -11,7 +11,7 @@ export default function ExperienceItem({
   company,
   highlights = [],
 }: ExperienceItemProps) {
-  const current = period.includes("current")
+  const current = period.includes("current");
 
   return (
     <li className="grid gap-x-10 gap-y-2 border-t py-8 md:grid-cols-[11rem_1fr]">
@@ -31,5 +31,5 @@ export default function ExperienceItem({
         )}
       </div>
     </li>
-  )
+  );
 }

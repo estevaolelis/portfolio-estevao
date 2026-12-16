@@ -21,7 +21,8 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Estêvão Lélis | Portfolio",
-  description: "Software engineer focused on test automation, with a .NET and C# background.",
+  description:
+    "Software engineer focused on test automation, with a .NET and C# background.",
 };
 
 export default function RootLayout({

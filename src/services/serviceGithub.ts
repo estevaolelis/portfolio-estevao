@@ -1,27 +1,23 @@
 import { cacheLife } from "next/cache";
+import {
+  selectFeatured,
+  type GithubRepo,
+  type Project,
+} from "./featuredProjects";
 
-export interface GithubRepo {
-  id: number;
-  name: string;
-  description: string | null;
-  html_url: string;
-  homepage: string | null;
-  topics: string[];
-  fork: boolean;
-  language: string | null;
-  created_at: string;
-}
+const USERNAME = "estevaolelis";
 
-export async function getGithubProjects(): Promise<GithubRepo[]> {
-  "use cache";
+export async function getGithubProjects(): Promise<Project[]> {
+  // Runs at request time, so the cache must be shared between server instances
+  // to stay within GitHub's rate limit. Errors are never cached.
+  "use cache: remote";
   cacheLife("hours");
 
-  const username = "estevaolelis";
   const token = process.env.GITHUB_TOKEN;
 
   const fetchRepos = (authToken?: string) =>
     fetch(
-      `https://api.github.com/users/${username}/repos?sort=updated&direction=desc&per_page=100`,
+      `https://api.github.com/users/${USERNAME}/repos?sort=updated&direction=desc&per_page=100`,
       {
         headers: {
           Accept: "application/vnd.github+json",
@@ -32,9 +28,9 @@ export async function getGithubProjects(): Promise<GithubRepo[]> {
 
   let response = await fetchRepos(token);
 
-  // Token expirado ou revogado: os repositórios são públicos, então tenta sem ele.
+  // Expired or revoked token: the repositories are public, so retry without it.
   if (response.status === 401 && token) {
-    console.warn("GITHUB_TOKEN inválido ou expirado; buscando sem autenticação.");
+    console.warn("GITHUB_TOKEN is invalid or expired; retrying without it.");
     response = await fetchRepos();
   }
 
@@ -42,7 +38,7 @@ export async function getGithubProjects(): Promise<GithubRepo[]> {
     throw new Error(`GitHub API ${response.status}: ${await response.text()}`);
   }
 
-  const data: GithubRepo[] = await response.json();
+  const repos: GithubRepo[] = await response.json();
 
-  return data.filter((repo) => !repo.fork && repo.description).slice(0, 6);
+  return selectFeatured(repos);
 }
