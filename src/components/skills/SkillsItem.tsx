@@ -12,18 +12,14 @@ export default function SkillItem({
   description,
 }: SkillItemProps) {
   return (
-    <div className="border-b border-white/10 pb-6">
-      <div className="flex items-center gap-3">
-        <Logo className="w-5 h-5 text-gray-300" />
-
-        <h3 className="text-sm font-semibold text-white">
-         {language}
-        </h3>
+    <li className="flex gap-4">
+      <Logo aria-hidden="true" className="mt-0.5 size-6 shrink-0" />
+      <div>
+        <h3 className="font-medium">{language}</h3>
+        <p className="mt-1 leading-relaxed text-muted-foreground">
+          {description}
+        </p>
       </div>
-
-      <p className="text-sm text-gray-400 mt-2">
-        {description}
-      </p>
-    </div>
+    </li>
   )
 }

@@ -15,10 +15,10 @@ export default function SkillsGroup({
   items: Skill[]
 }) {
   return (
-    <section className="space-y-6">
-      <h3 className="text-xl font-semibold text-white">{title}</h3>
+    <section className="grid gap-x-10 gap-y-6 border-t py-8 md:grid-cols-[11rem_1fr]">
+      <h2 className="font-tech text-xl font-semibold">{title}</h2>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {items.map((s) => (
           <SkillItem
             key={s.name}
@@ -27,7 +27,7 @@ export default function SkillsGroup({
             description={s.description}
           />
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

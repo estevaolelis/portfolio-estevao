@@ -1,42 +1,46 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+
+const links = [
+  { href: "/projects", label: "Projects" },
+  { href: "/experience", label: "Experience" },
+  { href: "/skills", label: "Skills" },
+];
 
 export default function NavBar() {
-  const router = useRouter();
+  const pathname = usePathname();
 
   return (
-    <header>
-      <div className="mx-auto max-w-xl px-1 pt-8">
-        <nav className="flex h-20 items-center justify-between gap-5 mt-12">
-          <a
-            className="text-3xl font-bold text-white cursor-pointer"
-            onClick={() => router.push("/")}
-          >
-            Estêvão Lélis
-          </a>
-          <div className="flex items-center gap-5">
-            <Link
-              className="text-xl text-white hover:text-gray-300 cursor-pointer"
-              href="/projects"
-            >
-              Projects
-            </Link>
-            <Link
-              className="text-xl text-white hover:text-gray-300 cursor-pointer"
-              href="/experience"
-            >
-              Experience
-            </Link>
-            <Link
-              className="text-xl text-white hover:text-gray-300 cursor-pointer"
-              href="/skills"
-            >
-              Skills
-            </Link>
-          </div>
-        </nav>
-      </div>
+    <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
+      <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 px-6 py-3 sm:py-4">
+        <Link
+          href="/"
+          className="py-1 font-tech text-lg font-semibold tracking-tight"
+        >
+          Estêvão Lélis
+        </Link>
+
+        <div className="flex gap-6">
+          {links.map(({ href, label }) => {
+            const active = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "border-b-2 border-transparent py-1 text-muted-foreground transition-colors hover:text-foreground",
+                  active && "border-highlight text-foreground",
+                )}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </header>
   );
 }

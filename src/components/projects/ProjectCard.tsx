@@ -8,26 +8,27 @@ export default function ProjectCard({ project }: { project: GithubRepo }) {
       href={project.html_url}
       target="_blank"
       rel="noreferrer"
-      className="group block rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:bg-white/[0.05] hover:border-white/15"
+      className="group flex h-full flex-col rounded-xl border bg-card p-6 transition-colors hover:border-highlight"
     >
-      <div className="flex items-start justify-between gap-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-3">
-            <h3 className="text-base font-semibold text-white">
-              {project.name}
-            </h3>
-
-            <span className="text-sm text-gray-400">{year}</span>
-          </div>
-
-          <p className="text-sm leading-relaxed text-gray-400">
-            {project.description ?? "Sem descrição"}
-          </p>
-        </div>
-
-        <span className="mt-1 text-gray-500 transition group-hover:text-gray-300">
+      <div className="flex items-start justify-between gap-4">
+        <h2 className="min-w-0 break-words font-tech text-xl font-semibold">
+          {project.name}
+        </h2>
+        <span
+          aria-hidden="true"
+          className="text-muted-foreground transition group-hover:text-highlight motion-safe:group-hover:translate-x-1"
+        >
           →
         </span>
+      </div>
+
+      <p className="mt-3 leading-relaxed text-muted-foreground">
+        {project.description ?? "Sem descrição"}
+      </p>
+
+      <div className="mt-auto flex justify-between gap-4 pt-6 text-sm">
+        <span>{project.language}</span>
+        <span className="text-muted-foreground">{year}</span>
       </div>
     </a>
   )

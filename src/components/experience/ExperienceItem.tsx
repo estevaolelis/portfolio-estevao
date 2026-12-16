@@ -2,34 +2,34 @@ interface ExperienceItemProps {
   role: string
   period: string
   company: string
-  description: string
+  highlights?: string[]
 }
 
 export default function ExperienceItem({
   role,
   period,
   company,
-  description,
+  highlights = [],
 }: ExperienceItemProps) {
+  const current = period.includes("current")
+
   return (
-    <div className="border-b border-white/10 pb-6">
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-semibold text-white">
-          {role}
-        </h3>
+    <li className="grid gap-x-10 gap-y-2 border-t py-8 md:grid-cols-[11rem_1fr]">
+      <p className={current ? "text-highlight" : "text-muted-foreground"}>
+        {period}
+      </p>
 
-        <span className="text-sm text-gray-400">
-          {period}
-        </span>
+      <div>
+        <h3 className="font-tech text-xl font-semibold">{role}</h3>
+        <p className="mt-1">{company}</p>
+        {highlights.length > 0 && (
+          <ul className="mt-4 max-w-[68ch] list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground marker:text-border">
+            {highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
       </div>
-
-      <p className="text-sm text-gray-400 mt-2">
-        {description}
-      </p>
-
-      <p className="text-sm text-gray-500 mt-2">
-        {company}
-      </p>
-    </div>
+    </li>
   )
 }
