@@ -6,7 +6,7 @@ My personal portfolio: who I am, my experience, my skills and my projects.
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS and Framer Motion, deployed on Vercel.
+Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS, deployed on Vercel.
 
 ## Projects list
 

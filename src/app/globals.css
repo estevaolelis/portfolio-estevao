@@ -8,7 +8,6 @@
   --color-highlight: var(--highlight);
   --color-foreground: var(--foreground);
   --font-tech: var(--font-space), ui-sans-serif, system-ui;
-  --font-display: var(--font-bodoni), "Bodoni 72", Didot, serif;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -118,11 +117,6 @@
 }
 
 @layer base {
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
   ::selection {
     background: var(--highlight);
     color: var(--background);

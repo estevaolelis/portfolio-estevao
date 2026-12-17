@@ -1,15 +1,15 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import Section from "@/components/Section";
+import PageSection from "@/components/PageSection";
 import { fallbackProjects } from "@/services/featuredProjects";
 import { getGithubProjects } from "@/services/serviceGithub";
-import ProjectRow from "./ProjectRow";
+import ProjectCard from "./ProjectCard";
 
 async function loadProjects() {
   try {
     return await getGithubProjects();
   } catch (error) {
-    // The whole portfolio is one page, so a GitHub outage must not take it down.
+    // Without a valid token or with GitHub down, show the fixed list instead.
     console.error("Failed to load projects:", error);
     return fallbackProjects();
   }
@@ -27,10 +27,10 @@ async function ProjectList() {
   }
 
   return (
-    <ul className="border-b">
+    <ul className="grid gap-5 md:grid-cols-2">
       {projects.map((project) => (
         <li key={project.name}>
-          <ProjectRow project={project} />
+          <ProjectCard project={project} />
         </li>
       ))}
     </ul>
@@ -39,19 +39,16 @@ async function ProjectList() {
 
 export default function ProjectsSection() {
   return (
-    <Section id="projects" title="Projects">
+    <PageSection title="Projects">
       <Suspense
         fallback={
-          <p
-            role="status"
-            className="min-h-[48rem] text-lg text-muted-foreground"
-          >
+          <p role="status" className="text-lg text-muted-foreground">
             Loading projects…
           </p>
         }
       >
         <ProjectList />
       </Suspense>
-    </Section>
+    </PageSection>
   );
 }
