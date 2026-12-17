@@ -21,6 +21,7 @@ const experiences = [
       "Implemented asynchronous messaging between internal microservices with Service Bus.",
       "Built Next.js interfaces to control provider activation, preventing incorrect automated triggers.",
       "Developed negotiation and settlement simulators that apply business rules for compliance in debt recovery.",
+      "Wrote end-to-end tests alongside feature development.",
     ],
   },
   {
@@ -52,7 +53,8 @@ const certifications = [
   "Pensamento computacional: fundamentos da computação e lógica de programação",
 ];
 
-const headingClass = "mb-6 mt-12 font-tech text-2xl font-semibold tracking-tight";
+const headingClass =
+  "mb-6 mt-12 font-tech text-2xl font-semibold tracking-tight";
 
 export default function ExperienceSection() {
   return (

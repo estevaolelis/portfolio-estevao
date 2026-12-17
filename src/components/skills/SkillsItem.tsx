@@ -1,9 +1,9 @@
-import { IconType } from "react-icons"
+import { IconType } from "react-icons";
 
 interface SkillItemProps {
-  language: string
-  logo: IconType
-  description: string
+  language: string;
+  logo: IconType;
+  description: string;
 }
 
 export default function SkillItem({
@@ -21,5 +21,5 @@ export default function SkillItem({
         </p>
       </div>
     </li>
-  )
+  );
 }

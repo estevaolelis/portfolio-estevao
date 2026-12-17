@@ -1,20 +1,24 @@
-'use client'
+"use client";
 
-import React, { useEffect, useRef, useState } from "react"
-import { motion, useAnimationControls, ValueAnimationTransition } from "framer-motion"
-import { cn } from "@/lib/utils"
+import React, { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useAnimationControls,
+  ValueAnimationTransition,
+} from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface UnderlineBaseProps {
-  label: string
-  className?: string
-  onClick?: () => void
-  underlineHeightRatio?: number
-  underlinePaddingRatio?: number
-  transition?: ValueAnimationTransition
+  label: string;
+  className?: string;
+  onClick?: () => void;
+  underlineHeightRatio?: number;
+  underlinePaddingRatio?: number;
+  transition?: ValueAnimationTransition;
 }
 
 interface DirectionalUnderlineProps extends UnderlineBaseProps {
-  direction?: "left" | "right"
+  direction?: "left" | "right";
 }
 
 // Center Underline
@@ -27,30 +31,30 @@ export function CenterUnderline({
   underlinePaddingRatio = 0.01,
   ...props
 }: UnderlineBaseProps) {
-  const textRef = useRef<HTMLSpanElement>(null)
+  const textRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const updateUnderlineStyles = () => {
       if (textRef.current) {
-        const fontSize = parseFloat(getComputedStyle(textRef.current).fontSize)
-        const underlineHeight = fontSize * underlineHeightRatio
-        const underlinePadding = fontSize * underlinePaddingRatio
+        const fontSize = parseFloat(getComputedStyle(textRef.current).fontSize);
+        const underlineHeight = fontSize * underlineHeightRatio;
+        const underlinePadding = fontSize * underlinePaddingRatio;
         textRef.current.style.setProperty(
           "--underline-height",
-          `${underlineHeight}px`
-        )
+          `${underlineHeight}px`,
+        );
         textRef.current.style.setProperty(
           "--underline-padding",
-          `${underlinePadding}px`
-        )
+          `${underlinePadding}px`,
+        );
       }
-    }
+    };
 
-    updateUnderlineStyles()
-    window.addEventListener("resize", updateUnderlineStyles)
+    updateUnderlineStyles();
+    window.addEventListener("resize", updateUnderlineStyles);
 
-    return () => window.removeEventListener("resize", updateUnderlineStyles)
-  }, [underlineHeightRatio, underlinePaddingRatio])
+    return () => window.removeEventListener("resize", updateUnderlineStyles);
+  }, [underlineHeightRatio, underlinePaddingRatio]);
 
   return (
     <motion.span
@@ -79,7 +83,7 @@ export function CenterUnderline({
         }}
       />
     </motion.span>
-  )
+  );
 }
 
 // Comes In Goes Out Underline
@@ -96,37 +100,37 @@ export function ComesInGoesOutUnderline({
   },
   ...props
 }: DirectionalUnderlineProps) {
-  const controls = useAnimationControls()
-  const [blocked, setBlocked] = useState(false)
-  const textRef = useRef<HTMLSpanElement>(null)
+  const controls = useAnimationControls();
+  const [blocked, setBlocked] = useState(false);
+  const textRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const updateUnderlineStyles = () => {
       if (textRef.current) {
-        const fontSize = parseFloat(getComputedStyle(textRef.current).fontSize)
-        const underlineHeight = fontSize * underlineHeightRatio
-        const underlinePadding = fontSize * underlinePaddingRatio
+        const fontSize = parseFloat(getComputedStyle(textRef.current).fontSize);
+        const underlineHeight = fontSize * underlineHeightRatio;
+        const underlinePadding = fontSize * underlinePaddingRatio;
         textRef.current.style.setProperty(
           "--underline-height",
-          `${underlineHeight}px`
-        )
+          `${underlineHeight}px`,
+        );
         textRef.current.style.setProperty(
           "--underline-padding",
-          `${underlinePadding}px`
-        )
+          `${underlinePadding}px`,
+        );
       }
-    }
+    };
 
-    updateUnderlineStyles()
-    window.addEventListener("resize", updateUnderlineStyles)
+    updateUnderlineStyles();
+    window.addEventListener("resize", updateUnderlineStyles);
 
-    return () => window.removeEventListener("resize", updateUnderlineStyles)
-  }, [underlineHeightRatio, underlinePaddingRatio])
+    return () => window.removeEventListener("resize", updateUnderlineStyles);
+  }, [underlineHeightRatio, underlinePaddingRatio]);
 
   const animate = async () => {
-    if (blocked) return
+    if (blocked) return;
 
-    setBlocked(true)
+    setBlocked(true);
 
     await controls.start({
       width: "100%",
@@ -135,7 +139,7 @@ export function ComesInGoesOutUnderline({
         left: direction === "left" ? "auto" : 0,
         right: direction === "left" ? 0 : "auto",
       },
-    })
+    });
 
     await controls.start({
       width: 0,
@@ -144,10 +148,10 @@ export function ComesInGoesOutUnderline({
         left: direction === "left" ? 0 : "",
         right: direction === "left" ? "" : 0,
       },
-    })
+    });
 
-    setBlocked(false)
-  }
+    setBlocked(false);
+  };
 
   return (
     <motion.span
@@ -170,7 +174,7 @@ export function ComesInGoesOutUnderline({
         animate={controls}
       />
     </motion.span>
-  )
+  );
 }
 
 // Goes Out Comes In Underline
@@ -187,37 +191,37 @@ export function GoesOutComesInUnderline({
   },
   ...props
 }: DirectionalUnderlineProps) {
-  const controls = useAnimationControls()
-  const [blocked, setBlocked] = useState(false)
-  const textRef = useRef<HTMLSpanElement>(null)
+  const controls = useAnimationControls();
+  const [blocked, setBlocked] = useState(false);
+  const textRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const updateUnderlineStyles = () => {
       if (textRef.current) {
-        const fontSize = parseFloat(getComputedStyle(textRef.current).fontSize)
-        const underlineHeight = fontSize * underlineHeightRatio
-        const underlinePadding = fontSize * underlinePaddingRatio
+        const fontSize = parseFloat(getComputedStyle(textRef.current).fontSize);
+        const underlineHeight = fontSize * underlineHeightRatio;
+        const underlinePadding = fontSize * underlinePaddingRatio;
         textRef.current.style.setProperty(
           "--underline-height",
-          `${underlineHeight}px`
-        )
+          `${underlineHeight}px`,
+        );
         textRef.current.style.setProperty(
           "--underline-padding",
-          `${underlinePadding}px`
-        )
+          `${underlinePadding}px`,
+        );
       }
-    }
+    };
 
-    updateUnderlineStyles()
-    window.addEventListener("resize", updateUnderlineStyles)
+    updateUnderlineStyles();
+    window.addEventListener("resize", updateUnderlineStyles);
 
-    return () => window.removeEventListener("resize", updateUnderlineStyles)
-  }, [underlineHeightRatio, underlinePaddingRatio])
+    return () => window.removeEventListener("resize", updateUnderlineStyles);
+  }, [underlineHeightRatio, underlinePaddingRatio]);
 
   const animate = async () => {
-    if (blocked) return
+    if (blocked) return;
 
-    setBlocked(true)
+    setBlocked(true);
 
     await controls.start({
       width: 0,
@@ -226,7 +230,7 @@ export function GoesOutComesInUnderline({
         left: direction === "left" ? "auto" : 0,
         right: direction === "left" ? 0 : "auto",
       },
-    })
+    });
 
     await controls.start({
       width: "100%",
@@ -235,10 +239,10 @@ export function GoesOutComesInUnderline({
         left: direction === "left" ? 0 : "",
         right: direction === "left" ? "" : 0,
       },
-    })
+    });
 
-    setBlocked(false)
-  }
+    setBlocked(false);
+  };
 
   return (
     <motion.span
@@ -264,5 +268,5 @@ export function GoesOutComesInUnderline({
         aria-hidden="true"
       />
     </motion.span>
-  )
+  );
 }

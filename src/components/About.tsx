@@ -13,9 +13,8 @@ export default function About() {
         <div className="mt-8 max-w-[62ch] space-y-5 text-lg leading-relaxed text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground">
           <p>
             I build test automation that teams trust:{" "}
-            <strong>Playwright and Cypress</strong> suites in TypeScript,
-            REST and GraphQL API tests, and CI pipelines that run them on every
-            change.
+            <strong>Playwright and Cypress</strong> suites in TypeScript, API
+            tests, and CI pipelines that run them on every change.
           </p>
 
           <p>
