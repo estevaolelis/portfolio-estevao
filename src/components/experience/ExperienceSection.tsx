@@ -1,5 +1,6 @@
-import PageSection from "@/components/PageSection";
+import Section from "@/components/Section";
 import ExperienceItem from "./ExperienceItem";
+import Timeline from "./Timeline";
 
 const experiences = [
   {
@@ -53,34 +54,40 @@ const certifications = [
   "Pensamento computacional: fundamentos da computação e lógica de programação",
 ];
 
-const headingClass =
-  "mb-6 mt-12 font-tech text-2xl font-semibold tracking-tight";
+const headingClass = "mb-6 font-display text-3xl tracking-tight md:text-4xl";
 
 export default function ExperienceSection() {
   return (
-    <PageSection title="Experience">
-      <h2 className="sr-only">Work</h2>
-      <ol>
+    <Section id="experience" title="Experience">
+      <Timeline>
         {experiences.map((exp) => (
           <ExperienceItem key={exp.period} {...exp} />
         ))}
-      </ol>
+      </Timeline>
 
-      <h2 className={headingClass}>Education</h2>
-      <ol>
-        {education.map((item) => (
-          <ExperienceItem key={item.period} {...item} />
-        ))}
-      </ol>
+      <div className="mt-24 grid gap-x-16 gap-y-16 md:grid-cols-2">
+        <div>
+          <h3 className={headingClass}>Education</h3>
+          {education.map((item) => (
+            <div key={item.period} className="border-t py-5">
+              <p className="text-lg font-medium">{item.role}</p>
+              <p className="mt-1 text-muted-foreground">{item.company}</p>
+              <p className="mt-1 text-muted-foreground">{item.period}</p>
+            </div>
+          ))}
+        </div>
 
-      <h2 className={headingClass}>Certifications</h2>
-      <ul className="border-t">
-        {certifications.map((name) => (
-          <li key={name} className="border-b py-4">
-            {name}
-          </li>
-        ))}
-      </ul>
-    </PageSection>
+        <div>
+          <h3 className={headingClass}>Certifications</h3>
+          <ul>
+            {certifications.map((name) => (
+              <li key={name} className="border-t py-4">
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
   );
 }

@@ -6,11 +6,11 @@ My personal portfolio: who I am, my experience, my skills and my projects.
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS, deployed on Vercel.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS and Framer Motion, deployed on Vercel.
 
 ## Projects list
 
-The projects are chosen by hand in [`featuredProjects.ts`](src/services/featuredProjects.ts), which sets their order and descriptions. Their links, languages and dates come from the GitHub API, cached for an hour. If GitHub is unavailable, the page shows an error message with a retry button.
+The site shows the repositories pinned on my GitHub profile, in the same order, cached for an hour. [`featuredProjects.ts`](src/services/featuredProjects.ts) can replace a repository's description, and holds the list shown when GitHub is unavailable or no token is set.
 
 ## Running it
 
@@ -21,7 +21,7 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-Setting `GITHUB_TOKEN` in `.env.local` is optional. It raises the GitHub API rate limit.
+Set `GITHUB_TOKEN` in `.env.local` (and on Vercel) to load the pinned repositories. A token with read-only access to public repositories is enough.
 
 | Command          | Description      |
 | ---------------- | ---------------- |

@@ -1,64 +1,64 @@
-export interface GithubRepo {
-  id: number;
+export const GITHUB_USERNAME = "estevaolelis";
+
+export interface Project {
   name: string;
   description: string | null;
   html_url: string;
-  homepage: string | null;
-  topics: string[];
-  fork: boolean;
   language: string | null;
-  created_at: string;
+  created_at: string | null;
 }
 
-export interface FeaturedProject {
-  name: string;
-  description: string;
-}
+/** Shown when the pinned repositories cannot be loaded from GitHub. */
+const FALLBACK_PROJECTS = [
+  { name: "Argentum-API", language: "C#" },
+  { name: "sdet-playwright-saucedemo", language: "TypeScript" },
+  { name: "etl_IGDB", language: "Python" },
+  { name: "snake-game", language: "Python" },
+  { name: "portfolio-estevao", language: "TypeScript" },
+  { name: "git-na-unha", language: "Rust" },
+];
 
-export type Project = Pick<
-  GithubRepo,
-  "id" | "name" | "html_url" | "language" | "created_at"
-> & { description: string };
-
-export const FEATURED_PROJECTS: FeaturedProject[] = [
-  {
-    name: "sdet-playwright-saucedemo",
+/**
+ * Optional texts for the site, by repository name. A pinned repository that is
+ * not listed here shows its own GitHub description and language.
+ */
+const OVERRIDES: Record<string, { description: string; language?: string }> = {
+  "sdet-playwright-saucedemo": {
     description:
       "End-to-end test suite in Playwright and TypeScript, with Page Objects, custom fixtures, sharded CI and published reports.",
   },
-  {
-    name: "portfolio-estevao",
+  "portfolio-estevao": {
     description: "This site, built with Next.js, TypeScript and Tailwind CSS.",
   },
-  {
-    name: "automation-basic",
-    description: "End-to-end automation with Playwright.",
-  },
-  {
-    name: "Argentum-API",
+  "Argentum-API": {
     description: "API built to study C#, .NET and PostgreSQL.",
   },
-  {
-    name: "web-financeiro",
-    description: "Finance app built to study Next.js with a .NET back end.",
+  etl_IGDB: {
+    description: "ETL pipeline in Python for game data from the IGDB API.",
   },
-  {
-    name: "agape-website",
+  "snake-game": {
     description:
-      "Website for the Ágape organization, built with Faculdade Vanguarda.",
+      "Classic snake game in Python and pygame, built in college to practice object-oriented programming.",
   },
-];
+  "git-na-unha": {
+    description: "Parts of Git reimplemented in Rust, to learn how it works.",
+    // GitHub reports Shell because of the helper scripts.
+    language: "Rust",
+  },
+};
 
-export function selectFeatured(repos: GithubRepo[]): Project[] {
-  const byName = new Map(repos.map((repo) => [repo.name.toLowerCase(), repo]));
+export function withOverrides(project: Project): Project {
+  return { ...project, ...OVERRIDES[project.name] };
+}
 
-  return FEATURED_PROJECTS.flatMap(({ name, description }) => {
-    const repo = byName.get(name.toLowerCase());
-    if (!repo) return [];
-
-    const { id, html_url, language, created_at } = repo;
-    return [
-      { id, name: repo.name, description, html_url, language, created_at },
-    ];
-  });
+export function fallbackProjects(): Project[] {
+  return FALLBACK_PROJECTS.map(({ name, language }) =>
+    withOverrides({
+      name,
+      language,
+      description: null,
+      html_url: `https://github.com/${GITHUB_USERNAME}/${name}`,
+      created_at: null,
+    }),
+  );
 }

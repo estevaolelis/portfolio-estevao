@@ -1,5 +1,5 @@
-import PageSection from "@/components/PageSection";
-import SkillsGroup, { Skill } from "./SkillsGroup";
+import Section from "@/components/Section";
+import SkillsPanel, { type Skill } from "./SkillsPanel";
 import { LuDrama, LuMessagesSquare, LuWorkflow } from "react-icons/lu";
 import {
   SiCypress,
@@ -20,9 +20,10 @@ import {
 } from "react-icons/si";
 import { VscAzureDevops } from "react-icons/vsc";
 
-const groups: { title: string; items: Skill[] }[] = [
+const groups: { title: string; items: Skill[]; className: string }[] = [
   {
     title: "Testing",
+    className: "bg-highlight text-background lg:col-span-7",
     items: [
       {
         name: "Playwright",
@@ -47,7 +48,45 @@ const groups: { title: string; items: Skill[] }[] = [
     ],
   },
   {
+    title: "Automation",
+    className: "lg:col-span-5",
+    items: [
+      {
+        name: "UiPath",
+        logo: SiUipath,
+        description: "RPA for repetitive business processes.",
+      },
+      {
+        name: "Power Automate",
+        logo: LuWorkflow,
+        description: "Cloud and desktop flows across Microsoft 365.",
+      },
+    ],
+  },
+  {
+    title: "DevOps",
+    className: "lg:col-span-5",
+    items: [
+      {
+        name: "Azure DevOps",
+        logo: VscAzureDevops,
+        description: "Test management, boards and pipelines.",
+      },
+      {
+        name: "GitHub Actions",
+        logo: SiGithubactions,
+        description: "CI pipelines that run automated tests.",
+      },
+      {
+        name: "Docker",
+        logo: SiDocker,
+        description: "Containerization for consistent environments.",
+      },
+    ],
+  },
+  {
     title: "Back-end",
+    className: "lg:col-span-7",
     items: [
       {
         name: "C#",
@@ -78,42 +117,8 @@ const groups: { title: string; items: Skill[] }[] = [
     ],
   },
   {
-    title: "Automation",
-    items: [
-      {
-        name: "UiPath",
-        logo: SiUipath,
-        description: "RPA for repetitive business processes.",
-      },
-      {
-        name: "Power Automate",
-        logo: LuWorkflow,
-        description: "Cloud and desktop flows across Microsoft 365.",
-      },
-    ],
-  },
-  {
-    title: "DevOps",
-    items: [
-      {
-        name: "Azure DevOps",
-        logo: VscAzureDevops,
-        description: "Test management, boards and pipelines.",
-      },
-      {
-        name: "GitHub Actions",
-        logo: SiGithubactions,
-        description: "CI pipelines that run automated tests.",
-      },
-      {
-        name: "Docker",
-        logo: SiDocker,
-        description: "Containerization for consistent environments.",
-      },
-    ],
-  },
-  {
     title: "Front-end",
+    className: "lg:col-span-12",
     items: [
       {
         name: "TypeScript",
@@ -146,10 +151,12 @@ const groups: { title: string; items: Skill[] }[] = [
 
 export default function SkillsSection() {
   return (
-    <PageSection title="Skills">
-      {groups.map((group) => (
-        <SkillsGroup key={group.title} {...group} />
-      ))}
-    </PageSection>
+    <Section id="skills" title="Skills">
+      <div className="grid gap-4 lg:grid-cols-12">
+        {groups.map((group) => (
+          <SkillsPanel key={group.title} {...group} />
+        ))}
+      </div>
+    </Section>
   );
 }
